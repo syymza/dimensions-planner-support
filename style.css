@@ -1,1 +1,23 @@
 body{margin:0;background:#f5f6f4;color:#172529;font:18px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:48px 24px}a{color:#00656b}h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.1}h2{font-size:1.3rem;margin-top:2rem}nav,footer{font-size:.9rem}nav{display:flex;gap:24px;flex-wrap:wrap}a:focus-visible{outline:3px solid #00656b;outline-offset:4px}.brand{font-weight:700;letter-spacing:.04em}footer{margin-top:48px;border-top:1px solid #ccd4d2;padding-top:20px}@media(prefers-color-scheme:dark){body{background:#101a1d;color:#e3edeb}a{color:#80d6d4}footer{border-color:#425456}}
+.support-language { margin-block: 1rem 1.5rem; }
+.support-language summary { cursor: pointer; min-height: 44px; }
+details summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.support-language ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: 0.5rem; list-style: none; padding: 0; }
+.support-language li { min-width: 0; }
+.support-language a { display: inline-flex; align-items: center; min-height: 44px; }
+.support-language a[aria-current] { font-weight: 700; }
+.localized-support nav a { min-height: 44px; display: inline-flex; align-items: center; gap: 0.25rem; }
+.localized-support h1 { letter-spacing: -0.025em; }
+html[dir=rtl] .localized-support h1 { letter-spacing: normal; }
+html[dir=rtl] .localized-support h1 bdi { display: block; text-align: right; font-size: clamp(1.55rem, 7vw, 3.3rem); }
+.localized-support h3 { margin-block: 1.25rem 0.5rem; }
+.localized-support ul { padding-inline-start: 1.4rem; }
+.localized-support code { font-size: 0.88em; overflow-wrap: anywhere; }
+.measurements div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 1rem; border-block-end: 1px solid currentColor; padding-block: 0.4rem; }
+.measurements dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 650; }
+.measurement, .support-platforms bdi { white-space: nowrap; }
+.support-platforms { display: flex; gap: 0.2rem 1rem; flex-wrap: wrap; }
+@media (max-width: 480px) {
+  .localized-support { padding: 24px 18px; }
+  .localized-support nav { gap: 0.5rem 1rem; }
+}
