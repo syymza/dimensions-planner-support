@@ -29,18 +29,18 @@ def section(copy, title, content):
     return f'<section><h2>{text(copy, title)}</h2>\n{content}</section>\n'
 
 
-def alternates(labels):
-    links = [f'<link rel="alternate" hreflang="x-default" href="{URL}">']
-    links += [f'<link rel="alternate" hreflang="{tag(locale)}" href="{URL}{locale}/">' for locale in sorted(labels)]
+def alternates(labels, *, leaf=""):
+    links = [f'<link rel="alternate" hreflang="x-default" href="{URL}{leaf}">']
+    links += [f'<link rel="alternate" hreflang="{tag(locale)}" href="{URL}{locale}/{leaf}">' for locale in sorted(labels)]
     return "\n".join(links)
 
 
-def picker(labels, code, *, root=False):
+def picker(labels, code, *, root=False, leaf=""):
     items = []
     for locale in sorted(labels):
         current = ' aria-current="page"' if locale == code and not root else ""
         parent = "" if root else "../"
-        items.append(f'<li><a href="{parent}{locale}/" lang="{tag(locale)}" dir="auto"{current}>{text(labels[locale], "languageName")}</a></li>')
+        items.append(f'<li><a href="{parent}{locale}/{leaf}" lang="{tag(locale)}" dir="auto"{current}>{text(labels[locale], "languageName")}</a></li>')
     return (f'<details class="support-language"><summary>{text(labels[code], "language")} · '
             f'<span dir="auto">{text(labels[code], "languageName")}</span></summary>\n<ul>'
             + "\n".join(items) + "</ul></details>")
@@ -89,7 +89,6 @@ def guidance(copy):
 def page(labels, code):
     copy = labels[code]
     rtl = code in RTL
-    privacy_note = "" if code.startswith("en-") else ' <span lang="en" dir="ltr">(English)</span>'
     title = f'Dimensions Planner · {text(copy, "support")}'
     heading = (f'<bdi dir="auto">Dimensions Planner</bdi> <span>{text(copy, "support")}</span>' if rtl else title)
     return f"""<!doctype html>
@@ -103,7 +102,7 @@ def page(labels, code):
 <link rel="stylesheet" href="../style.css">
 </head>
 <body><main class="localized-support">
-<nav aria-label="{text(copy, "support")}"><a class="brand" href="../" hreflang="en">Dimensions Planner</a><a href="../privacy.html">{text(copy, "privacy")}{privacy_note}</a><a href="#contact">{text(copy, "contact")}</a></nav>
+<nav aria-label="{text(copy, "support")}"><a class="brand" href="../" hreflang="en">Dimensions Planner</a><a href="privacy.html">{text(copy, "privacy")}</a><a href="#contact">{text(copy, "contact")}</a></nav>
 <h1>{heading}</h1>
 {picker(labels, code)}
 {paragraphs(copy, "intro")}<p class="support-platforms"><bdi>iPhone · iOS 17+</bdi><bdi>iPad · iPadOS 17+</bdi></p>
